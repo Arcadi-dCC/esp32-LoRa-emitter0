@@ -31,7 +31,8 @@ void setup() {
 
   if(LoRaConfig())
   {
-    SwReset(10);
+    Serial.println("Retrying in a few seconds");
+    esp_deep_sleep(random(MIN_RETRY_DELAY,MAX_RETRY_DELAY)*1000U);
   }
   delay(1000);
 
@@ -58,7 +59,7 @@ void setup() {
     }
     default:
     {
-      /*Do nothing*/
+      //Do nothing
     }
   }
 

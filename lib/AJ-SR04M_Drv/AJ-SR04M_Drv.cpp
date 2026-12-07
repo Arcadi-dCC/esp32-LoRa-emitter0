@@ -3,29 +3,22 @@
 #include <AJ-SR04M_Drv.h>
 #include <AJ-SR04M_Cfg.h>
 
-RTC_DATA_ATTR bool AJ_SR04M_configured = false;
-
 //Checks if the selected mode of operation is implemented. If so, configures the sensor accordingly.
-//Configuration performed once, at the first MCU run.
 //Returns 0 if successful, 1 if mode of operation is not implemented.
 uint8 AJ_SR04M_Config(void)
 {
-    if(!AJ_SR04M_configured)
+    switch (OP_MODE)
     {
-        AJ_SR04M_configured = true;
-        switch (OP_MODE)
+        case (2U):
         {
-            case (2U):
-            {
-                pinMode(TRIG_PIN, OUTPUT);
-                pinMode(ECHO_PIN, INPUT);
-                digitalWrite(TRIG_PIN, LOW);
-                break;
-            }
-            default:
-            {
-                return 1U;
-            }
+            pinMode(TRIG_PIN, OUTPUT);
+            pinMode(ECHO_PIN, INPUT);
+            digitalWrite(TRIG_PIN, LOW);
+            break;
+        }
+        default:
+        {
+            return 1U;
         }
     }
     return 0U;

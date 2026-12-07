@@ -12,13 +12,13 @@
 #define FREQ        868E6                           //Signal frequency
 #define SPR_FACT    12                              //Spreading factor
 #define BANDWIDTH   125E3                           //Bandwidth
-#define TX_POWER    20                              //Transmitter power [2, 20] (dB)
+#define TX_POWER    14                              //Transmitter power [2, 20] (dBm)
 #define LNA_GAIN    0                               //Low-noise amplifier gain [1, 6]. 0->automatic
 #define CR_DEN      8                               //Denominator of the coding rate [5, 8]. (CR = 4/x)
 //#define SYNC_WORD 0x00                            //Syncronization byte
 //#define PREAM_LEN 8                               //Signal preamble length
 
-#define EMITTER_ID          0x00                    //ID for each emitter
+#define EMITTER_ID          52                    //ID for each emitter
 
 #define GATEWAY_ID          0x53AC                  //ID that all emmiters must use to communicate with gateway
 #define GATEWAY_ID_LEN      2U                      //Number of bytes that compose the gateway ID

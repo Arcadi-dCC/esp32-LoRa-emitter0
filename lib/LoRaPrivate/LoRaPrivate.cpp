@@ -107,10 +107,11 @@ uint8 prepareNextPacket(void)
   //insert the value in out_packet
   out_packet[GATEWAY_ID_LEN + 2U] = fullness;
   
-  Serial.print("Read new value: ");
+  Serial.print("Most recent fullness: ");
   Serial.print(fullness);
-  Serial.print("% ");
-  Serial.println(distance);
+  Serial.print("% (");
+  Serial.print(distance);
+  Serial.println(" cm)");
   
   return r_distance;
 }
